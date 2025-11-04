@@ -1,0 +1,12 @@
+# Тест 1: Несуществующий хост (должен показать ошибку сразу)
+# invalid-host-that-does-not-exist.com 80
+run-wrong:
+	go run ./cmd/telnet/main.go --timeout=5s
+
+# Тест 2: Таймаут подключения (должен ждать 3 секунды)
+run-3sec:
+	go run ./cmd/telnet/main.go --timeout=3s 192.0.2.1 9999
+
+# Тест 3: Успешное подключение
+run-ok:
+	go run ./cmd/telnet/main.go --timeout=10s google.com 80
